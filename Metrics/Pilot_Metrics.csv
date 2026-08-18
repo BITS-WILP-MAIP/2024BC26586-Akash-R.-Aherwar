@@ -1,0 +1,10 @@
+Metric Type,Metric,Illustrative Pilot Target,Why It Matters
+"Technical","Evidence retrieval recall","≥ 95% on curated test set","Missing relevant evidence can directly undermine reviewer trust."
+"Technical","Candidate precision","≥ 90%","Limits noisy recommendations."
+"Technical","Low-confidence routing recall","≥ 95%","High-risk uncertainty should reach a human."
+"Business","Median review time / chart","20% reduction vs baseline","Measures workflow value."
+"Business","Re-review / rework rate","15% reduction","Measures downstream quality and consistency."
+"Business","Reviewer adoption","≥ 75% weekly active eligible users","Shows workflow fit."
+"Trust","Unsupported recommendation rate","< 2%","Controls hallucination/evidence-grounding risk."
+"Trust","False auto-routing of high-risk items","< 1%","Protects against unsafe automation."
+"Trust","Override rate","Monitor; investigate >25% sustained","High overrides may signal weak recommendations or poor UX."

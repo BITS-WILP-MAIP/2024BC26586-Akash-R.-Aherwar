@@ -1,0 +1,50 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>RA-Assist Prototype</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#f5f7fa;color:#1f2937}
+header{background:#123b5d;color:white;padding:18px 28px} header h1{margin:0;font-size:24px}
+.wrap{display:grid;grid-template-columns:310px 1fr;gap:18px;padding:18px}
+.card{background:white;border:1px solid #dbe2ea;border-radius:10px;padding:16px;box-shadow:0 1px 3px #00000012}
+.item{padding:12px;border:1px solid #e0e5eb;border-radius:8px;margin:8px 0;cursor:pointer}
+.item.active{border:2px solid #1d6fa5;background:#eef7fc}
+.badge{display:inline-block;padding:4px 8px;border-radius:12px;font-size:12px;background:#e7f4ea}
+.badge.med{background:#fff4d6}.badge.low{background:#fde8e8}
+.grid{display:grid;grid-template-columns:1fr 330px;gap:14px}.evidence{border-left:4px solid #1d6fa5;padding:10px;background:#f7fafc;margin:8px 0}
+button{border:0;border-radius:7px;padding:10px 14px;margin-right:7px;cursor:pointer}
+.primary{background:#1d6fa5;color:white}.danger{background:#b42318;color:white}.neutral{background:#e9eef3}
+.small{font-size:12px;color:#667085}.audit{max-height:180px;overflow:auto;background:#f8fafc;padding:8px}
+</style></head>
+<body>
+<header><h1>RA-Assist</h1><div>Evidence-grounded chart review & audit triage copilot — synthetic demo</div></header>
+<div class="wrap">
+<aside class="card"><h3>Review Queue</h3>
+<div class="item active" onclick="selectItem('HCC Candidate A','High','Clinical documentation supports the candidate condition.','Evidence: Progress Note, 06/12/2026')"><b>HCC Candidate A</b><br><span class="badge">High confidence</span></div>
+<div class="item" onclick="selectItem('HCC Candidate B','Medium','Evidence is suggestive but requires reviewer confirmation.','Evidence: Assessment, 05/21/2026')"><b>HCC Candidate B</b><br><span class="badge med">Medium confidence</span></div>
+<div class="item" onclick="selectItem('HCC Candidate C','Low','Relevant evidence could not be reliably established.','No sufficient source evidence found')"><b>HCC Candidate C</b><br><span class="badge low">Low confidence</span></div>
+<hr><div class="small">Rule: low-confidence or high-risk items require manual review.</div></aside>
+<main class="grid">
+<section class="card"><h2 id="itemTitle">HCC Candidate A</h2><p id="rec"><b>Recommended action:</b> Review and confirm.</p>
+<div id="confidence"><span class="badge">High confidence</span></div>
+<h3>Evidence</h3><div class="evidence" id="ev">Evidence: Progress Note, 06/12/2026</div>
+<h3>AI Rationale</h3><p id="rationale">Clinical documentation supports the candidate condition. The recommendation is grounded in the displayed source evidence.</p>
+<h3>Reviewer Decision</h3>
+<button class="primary" onclick="log('Accepted')">Accept</button>
+<button class="neutral" onclick="log('Rejected')">Reject</button>
+<button class="neutral" onclick="log('Edited / Override')">Edit / Override</button>
+<button class="danger" onclick="log('Escalated')">Escalate</button>
+<p class="small">The prototype does not submit real codes or access production data.</p></section>
+<section class="card"><h3>Audit Trail</h3><div id="audit" class="audit">Prototype started — no reviewer action yet.</div>
+<h3>Trust Controls</h3><ul><li>Source evidence shown before action</li><li>Confidence is visible</li><li>Human override is available</li><li>Decision is logged</li></ul></section>
+</main></div>
+<script>
+function selectItem(title,level,rationale,evidence){
+ document.getElementById('itemTitle').innerText=title;
+ document.getElementById('rationale').innerText=rationale;
+ document.getElementById('ev').innerText=evidence;
+ document.getElementById('confidence').innerHTML='<span class="badge '+(level=='Medium'?'med':level=='Low'?'low':'')+'">'+level+' confidence</span>';
+}
+function log(action){
+ let d=new Date().toLocaleString();
+ document.getElementById('audit').innerHTML='<b>'+d+'</b> — Reviewer action: '+action+'<br>'+document.getElementById('audit').innerHTML;
+}
+</script></body></html>
